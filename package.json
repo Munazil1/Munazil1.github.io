@@ -1,6 +1,7 @@
 {
   "name": "munazil-portfolio",
   "type": "module",
+  "packageManager": "pnpm@10.28.0",
   "description": "Munazil V - personal portfolio. Built with Astro from the Starfolio template (MIT).",
   "author": "Munazil V",
   "version": "0.0.1",
