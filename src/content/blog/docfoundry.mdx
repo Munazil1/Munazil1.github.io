@@ -1,0 +1,35 @@
+---
+title: "DocFoundry: KYC verification SaaS"
+publishedAt: "2026-11-23"
+summary: "A multi-tenant platform that verifies identity documents automatically, with OCR, face matching and compliant exports. Deployed for two client organizations."
+---
+
+**Role:** primary engineer for the backend, frontend integration and deployment · **Company:** Pure Magic IT Services (Dexter AI) · **Status:** deployed for 2 client organizations
+
+## The problem
+
+Client teams checked customer identity documents by hand: reading fields off scans, comparing selfies to ID photos, and preparing exports that met Dubai's DTCM/DET requirements. It was slow, inconsistent and hard to audit.
+
+## How it works
+
+1. **Upload.** Customers or staff upload ID documents, one at a time or in bulk.
+2. **Extract fields.** Azure Document Intelligence reads the document and returns structured fields.
+3. **Match the face.** InsightFace compares the selfie with the photo on the ID.
+4. **Store securely.** Records are kept per client organization, with access controlled by role.
+5. **Export.** Verified records export in a DTCM/DET-compliant format.
+
+## What I built
+
+I built the FastAPI backend end to end: JWT authentication with refresh tokens, role-based access with four roles, document storage, purchase-order and reporting modules, and more than eleven REST endpoints. Celery and Redis handle background work, and the React frontend sits on top.
+
+The full stack ran in Docker behind Nginx on an Azure VM, and GitHub Actions deployed every change automatically.
+
+## Key decisions
+
+- **Multi-tenant from the start.** Each client's data is isolated by design, so a second organization could be onboarded without rebuilding anything.
+- **Tests before scale.** Reaching 85% backend test coverage with pytest meant a change for one client couldn't quietly break another.
+- **A separate path for volume.** A dedicated bulk-upload pipeline processes large batches of documents in the background.
+
+**Stack:** Python, FastAPI, React, PostgreSQL, Celery, Redis, Azure Document Intelligence, InsightFace, Docker, Nginx, GitHub Actions
+
+The code belongs to Pure Magic IT Services and its client, so it isn't public. I'm happy to walk through it in an interview.

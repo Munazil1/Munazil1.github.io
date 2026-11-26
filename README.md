@@ -1,15 +1,24 @@
 # munazil1.github.io
 
-Personal portfolio of Munazil V, Machine Learning Engineer. Live at https://munazil1.github.io
+Personal portfolio of **Munazil V**, Machine Learning Engineer. Live at https://munazil1.github.io
 
-## Pages
-- `index.html`: home
-- `work.html`: all case studies
-- `work/*.html`: one page per project
-- `research.html`, `about.html`, `404.html`
-- `assets/styles.css`: shared styles for every page
+Built with [Astro](https://astro.build) from the [Starfolio](https://github.com/webrating/starfolio) template (MIT).
 
-## Updating
-- **CV:** replace `resume.pdf` (keep the filename).
-- **Screenshots:** add images to `assets/` and swap them in where each case study page has a commented example. Use dummy data only: never real ID documents, faces, receipts, or client names.
-- **Last updated date:** change it in the footer of each page.
+## Edit the site
+
+- **All profile content** (about, work, education, skills, projects, research, contact): `src/data/resume.tsx`
+- **Case studies**: `src/content/blog/*.mdx` (one file per project)
+- **CV download**: replace `public/resume.pdf`
+- **Photo / social preview image**: `public/me.jpg`, `public/og_image.png`
+
+Commit to `main` and GitHub Actions rebuilds and publishes the site in about a minute (see the Actions tab).
+
+## Run locally (optional)
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # production build into dist/
+```
+
+Requires Node 22.12 or newer.

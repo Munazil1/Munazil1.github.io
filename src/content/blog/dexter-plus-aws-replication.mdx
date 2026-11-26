@@ -1,0 +1,37 @@
+---
+title: "Dexter Plus ERP replication on AWS"
+publishedAt: "2026-11-26"
+summary: "A one-way change data capture pipeline that keeps a private AWS copy of a production ERP database, with about 0.1-second sync lag and no data lost in outage testing."
+---
+
+**Role:** design, build and rollout · **Company:** Pure Magic IT Services · **Status:** live in production
+
+## The problem
+
+Dexter Plus is the company's ERP, covering accounting, payroll, inventory, sales and more, with data for multiple companies. Its database lived only on the hosted app platform it was built on. The business needed an independent, private copy of that data for disaster recovery and reporting, and the platform doesn't expose standard database replication.
+
+## How it works
+
+1. **Capture.** Database triggers record every insert, update and delete into a queue in the same transaction as the change, so nothing is missed.
+2. **Batch and send.** A small dispatcher sends changes to AWS in batches, signed with IAM credentials.
+3. **Order and de-duplicate.** API Gateway hands each batch to a Lambda function, which puts it on an SQS FIFO queue so changes keep their order and duplicates are dropped.
+4. **Apply safely.** A second Lambda inside a private network applies the changes to an Amazon RDS PostgreSQL replica. Each row carries a version, so replays and out-of-order deliveries are harmless.
+5. **Watch it.** CloudWatch alarms report sync lag, backlog and errors by email.
+
+## Results
+
+- Live in production, covering 370 tables of the ERP.
+- About 0.1-second sync lag in testing.
+- A simulated AWS outage lost no data: changes waited in the queue and caught up afterwards.
+- A backlog of about 30,000 changes drained in roughly two minutes.
+- Row-level fingerprints confirm the replica matches the source, and point-in-time restore works.
+
+## Key decisions
+
+- **Capture inside the database.** Writing changes to a queue in the same transaction is what makes zero data loss possible.
+- **Idempotent by design.** Retries are normal in distributed systems, so applying the same change twice has to be safe.
+- **Private and least-privilege.** The replica has no public access, data is encrypted at rest and in transit, secrets stay in AWS Secrets Manager, and each component gets only the permissions it needs. Tables holding credentials were left out of the copy on purpose.
+
+**Stack:** PostgreSQL triggers and queues, AWS API Gateway, Lambda, SQS FIFO, Amazon RDS, CloudWatch, SNS, IAM, VPC, Secrets Manager
+
+The code belongs to Pure Magic IT Services, so it isn't public. I'm happy to walk through the design in an interview.
