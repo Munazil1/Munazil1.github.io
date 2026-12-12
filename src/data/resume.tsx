@@ -16,7 +16,7 @@ export const DATA = {
   description:
     "Machine Learning Engineer building production AI: LLM and agent workflows, document AI and OCR, and the cloud systems that run them.",
   summary:
-    "I build AI systems that companies run in production, and the backend and cloud work around them.\n\nI'm a Machine Learning Developer at [Pure Magic IT Services](/#work) in Dubai and the lead engineer on our two-person AI team, where I lead Dexter AI, the company's line of AI SaaS products for UAE clients. I work end to end: scoping with clients, system design, FastAPI and React builds, LLM and OCR integration, and Azure and AWS deployment.\n\nBefore that I was a research intern at [DRDO](/#work), building offline multimodal image search for maritime surveillance. I have a [B.E. in AI & ML](/#education) and a paper at PRAVARTANA'24 (IEEE Bangalore Section).",
+    "I'm Munazil, an AI engineer in Dubai. These are write-ups of four systems I built at work, from KYC verification to an AWS replica of an ERP database, plus my research at DRDO.",
   avatarUrl: "/me.jpg",
   ogImage: "/og_image.png",
   sections: {
